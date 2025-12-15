@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محصولات | زرین پسته</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="product.css">
+</head>
+<body class="antialiased overflow-x-hidden selection-custom bg-gray-50">
+
+    <!-- Header (مانند قبل) -->
+    <header id="header" class="fixed w-full top-0 z-50 py-4 glass-header-initial transition-all duration-300 bg-white/90 backdrop-blur-md shadow-sm">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <a href="index.html" class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-light shadow-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                    </svg>
+                </a>
+                <span class="text-2xl font-bold text-main tracking-tight">ارمغان <span class="text-primary">سبز</span></span>
+            </div>
+            <nav class="hidden md:flex gap-8 font-medium text-body">
+                <a href="index.html" class="hover-text-primary transition-colors">خانه</a>
+                <a href="product.html" class="text-primary font-bold transition-colors">محصولات</a>
+                <a href="index.html#about" class="hover-text-primary transition-colors">درباره ما</a>
+            </nav>
+            <!-- دکمه سبد خرید حذف شد یا می‌تواند به "تماس با ما" تغییر کند -->
+            <a href="index.html#contact" class="hidden md:block px-6 py-2 btn-primary rounded-full transition-all shadow-md hover:shadow-lg">
+                مشاوره خرید
+            </a>
+        </div>
+    </header>
+
+    <!-- Page Title -->
+    <section class="pt-32 pb-12 relative overflow-hidden bg-white">
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <div>
+                    <h1 class="text-3xl md:text-5xl font-black text-main mb-2">فروشگاه محصولات</h1>
+                    <div class="flex items-center gap-2 text-sm text-gray-500">
+                        <a href="index.html">خانه</a>
+                        <span>/</span>
+                        <span class="text-primary font-bold">محصولات</span>
+                    </div>
+                </div>
+                <div class="relative w-full md:w-96">
+                    <input type="text" id="searchInput" placeholder="جستجوی محصول..." class="w-full pl-4 pr-12 py-3 bg-gray-50 border border-gray-200 rounded-2xl focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all">
+                    <svg class="w-5 h-5 text-gray-400 absolute right-4 top-1/2 transform -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="py-12">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Sidebar -->
+                <aside class="w-full lg:w-1/4 space-y-8">
+                    <div class="bg-white p-6 rounded-3xl shadow-sm border border-gray-100 sticky top-28">
+                        <h3 class="font-bold text-lg mb-6 flex items-center gap-2">
+                            <span class="w-2 h-6 bg-primary rounded-full"></span>
+                            دسته بندی‌ها
+                        </h3>
+                        <div class="space-y-3">
+                            <label class="flex items-center gap-3 cursor-pointer group">
+                                <input type="checkbox" value="all" checked class="w-5 h-5 rounded border-gray-300 text-primary focus:ring-primary filter-checkbox">
+                                <span class="text-gray-600 group-hover:text-primary transition-colors">همه محصولات</span>
+                            </label>
+                            <label class="flex items-center gap-3 cursor-pointer group">
+                                <input type="checkbox" value="fertilizer" class="w-5 h-5 rounded border-gray-300 text-primary focus:ring-primary filter-checkbox">
+                                <span class="text-gray-600 group-hover:text-primary transition-colors">کودهای تخصصی</span>
+                            </label>
+                            <label class="flex items-center gap-3 cursor-pointer group">
+                                <input type="checkbox" value="pesticide" class="w-5 h-5 rounded border-gray-300 text-primary focus:ring-primary filter-checkbox">
+                                <span class="text-gray-600 group-hover:text-primary transition-colors">سموم و آفت‌کش</span>
+                            </label>
+                            <label class="flex items-center gap-3 cursor-pointer group">
+                                <input type="checkbox" value="tools" class="w-5 h-5 rounded border-gray-300 text-primary focus:ring-primary filter-checkbox">
+                                <span class="text-gray-600 group-hover:text-primary transition-colors">ادوات باغبانی</span>
+                            </label>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Grid -->
+                <div class="w-full lg:w-3/4">
+                    <div class="flex justify-between items-center mb-6">
+                        <p class="text-gray-500 text-sm">نمایش <span id="productCount" class="font-bold text-main">0</span> محصول</p>
+                    </div>
+                    <div id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Products Injected Here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- =========================================
+     POPUP MODAL (اصلاح شده و نهایی)
+     ========================================= -->
+<div id="productModal" class="modal-overlay hidden fixed inset-0 z-[100] flex items-center justify-center p-4">
+    
+    <!-- پس‌زمینه تار -->
+    <div class="modal-backdrop absolute inset-0 bg-black/40 backdrop-blur-md transition-opacity"></div>
+
+    <!-- کانتینر اصلی -->
+    <div class="modal-container relative w-full max-w-4xl z-10">
+        
+        <!-- باکس سفید (محتوا) -->
+        <!-- نکته مهم: max-h-[90vh] یعنی ارتفاع باکس نهایتا 90 درصد صفحه باشد -->
+        <div class="modal-content bg-white w-full rounded-[2rem] shadow-2xl flex flex-col md:flex-row max-h-[85vh] md:max-h-[90vh] overflow-hidden transform scale-95 opacity-0 transition-all duration-300">
+
+            <!-- دکمه بستن -->
+            <button id="closeModalBtn" class="absolute top-4 left-4 z-20 w-10 h-10 bg-white/80 backdrop-blur-md rounded-full flex items-center justify-center hover:bg-gray-100 transition-colors shadow-sm text-gray-600 border border-gray-100">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+
+            <!-- سمت راست: تصویر (ثابت - اسکرول نمی‌شود) -->
+            <div class="w-full md:w-2/5 h-48 md:h-auto bg-gray-50 p-6 flex flex-col items-center justify-center relative border-b md:border-b-0 md:border-l border-gray-100 shrink-0">
+                <div class="absolute top-4 right-4 bg-white px-3 py-1 rounded-lg shadow-sm text-xs font-bold text-primary border border-green-100 z-10" id="modalCategory">دسته بندی</div>
+                <img id="modalImage" src="" alt="Product" class="w-full h-full object-contain max-h-[160px] md:max-h-[300px] drop-shadow-xl">
+            </div>
+
+            <!-- سمت چپ: متن‌ها (اسکرول می‌شود) -->
+            <!-- کلاس overflow-y-auto باعث می‌شود فقط این بخش اسکرول شود -->
+            <div class="w-full md:w-3/5 bg-white flex flex-col overflow-hidden">
+                <div class="p-6 md:p-8 overflow-y-auto custom-scrollbar flex-1">
+                    
+                    <!-- هدر -->
+                    <h2 id="modalTitle" class="text-2xl md:text-3xl font-black text-main mb-2 leading-tight">عنوان محصول</h2>
+                    
+                    <div class="flex items-baseline gap-2 mb-6 border-b border-gray-100 pb-4">
+                        <span id="modalPrice" class="text-2xl md:text-3xl font-black text-primary">0</span>
+                        <span class="text-sm text-gray-500 font-medium">تومان</span>
+                    </div>
+
+                    <!-- توضیحات کوتاه -->
+                    <p id="modalShortDesc" class="text-gray-600 leading-7 text-sm text-justify mb-4 font-medium">
+                        متن کوتاه...
+                    </p>
+
+                    <!-- دکمه بازکردن -->
+                    <button id="toggleDescBtn" class="text-primary font-bold text-sm flex items-center gap-1 hover:gap-2 transition-all mb-4 group py-2">
+                        <span>مشاهده توضیحات تخصصی</span>
+                        <svg class="w-4 h-4 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7 7"></path></svg>
+                    </button>
+
+                    <!-- محتوای مخفی -->
+                    <div id="fullDescContainer" class="hidden-content space-y-4">
+                        <div id="modalFullDesc" class="text-gray-500 text-sm leading-7 text-justify border-t border-dashed border-gray-200 pt-4"></div>
+                        
+                        <!-- جدول -->
+                        <div id="analysisTableContainer" class="hidden mt-4 pb-4">
+                             <h4 class="font-bold text-main mb-2 text-sm">جدول آنالیز:</h4>
+                             <!-- جدول در اینجا -->
+                             <div class="overflow-hidden rounded-xl border border-gray-200">
+                                <table class="w-full text-xs text-center">
+                                    <thead class="bg-gray-100 text-gray-700 font-bold">
+                                        <tr><th class="py-2 px-2">ترکیب</th><th class="py-2 px-2">درصد</th></tr>
+                                    </thead>
+                                    <tbody id="analysisTableBody" class="bg-white divide-y divide-gray-100 text-gray-600"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+    <!-- سمت چپ: محتوا (اسکرول خور) -->
+    <div class="w-full md:w-3/5 p-8 overflow-y-auto custom-scrollbar relative">
+        
+        <!-- هدر -->
+        <h2 id="modalTitle" class="text-2xl md:text-3xl font-black text-main mb-2 leading-tight">عنوان محصول</h2>
+        <div class="flex items-baseline gap-2 mb-6 border-b border-gray-100 pb-4">
+            <span id="modalPrice" class="text-3xl font-black text-primary">0</span>
+            <span class="text-sm text-gray-500 font-medium">تومان</span>
+        </div>
+
+        <!-- خلاصه توضیحات -->
+        <p id="modalShortDesc" class="text-gray-600 leading-7 text-sm text-justify mb-4 font-medium">
+            <!-- متن کوتاه -->
+        </p>
+
+        <!-- دکمه باز کردن توضیحات کامل -->
+        <button id="toggleDescBtn" class="text-primary font-bold text-sm flex items-center gap-1 hover:gap-2 transition-all mb-4 group">
+            <span>مشاهده توضیحات تخصصی و آنالیز</span>
+            <svg class="w-4 h-4 transform group-hover:rotate-90 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+        </button>
+
+        <!-- بخش مخفی (توضیحات کامل + جدول) -->
+        <div id="fullDescContainer" class="hidden-content space-y-4">
+            <div id="modalFullDesc" class="text-gray-500 text-sm leading-7 text-justify border-t border-dashed border-gray-200 pt-4">
+                <!-- متن کامل -->
+            </div>
+            
+            <!-- جدول آنالیز (فقط برای کودها) -->
+            <div id="analysisTableContainer" class="hidden mt-4">
+                <h4 class="font-bold text-main mb-2 text-sm">جدول آنالیز ضمانت شده:</h4>
+                <div class="overflow-hidden rounded-xl border border-gray-200">
+                    <table class="w-full text-xs text-center">
+                        <thead class="bg-gray-100 text-gray-700 font-bold">
+                            <tr>
+                                <th class="py-2 px-2">عنصر / ترکیب</th>
+                                <th class="py-2 px-2">درصد (w/w)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="analysisTableBody" class="bg-white divide-y divide-gray-100 text-gray-600">
+                            <!-- ردیف‌ها با JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- دکمه تماس -->
+            
+    </div>
+</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+    <script src="product.js"></script>
+</body>
+</html>
